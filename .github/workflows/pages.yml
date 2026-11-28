@@ -24,7 +24,8 @@ jobs:
           test -s manifest.webmanifest
           test -s sw.js
           test -s admin-icon.svg
-          node --check <(sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d')
+          sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > /tmp/admin-inline.js
+          node --check /tmp/admin-inline.js
           node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); if(m.scope!=='/quiz-master-admin/' || !m.start_url.startsWith(m.scope)) process.exit(1)"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
