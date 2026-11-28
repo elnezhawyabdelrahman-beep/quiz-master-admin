@@ -1,11 +1,12 @@
-const CACHE_NAME = "quiz-master-admin-v1";
+const CACHE_NAME = "qm-admin-v2";
+const CACHE_PREFIX = "qm-admin-";
 const BASE = new URL("./", self.location.href);
 const CORE = [BASE.href, new URL("index.html", BASE).href, new URL("manifest.webmanifest", BASE).href, new URL("admin-icon.svg", BASE).href];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("quiz-master-admin-") && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
