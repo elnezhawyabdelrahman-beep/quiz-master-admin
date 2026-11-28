@@ -1,0 +1,21 @@
+{
+  "id": "/quiz-master-admin/",
+  "name": "Quiz Master Admin — لوحة التحكم",
+  "short_name": "QM Admin",
+  "description": "لوحة مستقلة لإدارة بنك أسئلة Quiz Master",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/quiz-master-admin/?source=installed-admin",
+  "scope": "/quiz-master-admin/",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./admin-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
