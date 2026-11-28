@@ -5,14 +5,14 @@
   "description": "لوحة مستقلة لإدارة بنك أسئلة Quiz Master",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/quiz-master-admin/?source=installed-admin",
+  "start_url": "/quiz-master-admin/?source=installed-admin&version=2",
   "scope": "/quiz-master-admin/",
   "display": "standalone",
   "background_color": "#08111f",
   "theme_color": "#101827",
   "icons": [
     {
-      "src": "./admin-icon.svg",
+      "src": "/quiz-master-admin/admin-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
